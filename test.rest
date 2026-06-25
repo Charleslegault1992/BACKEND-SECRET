@@ -1,0 +1,81 @@
+@tokenAgent = COLLER_TOKEN_AGENT
+@tokenChef = COLLER_TOKEN_CHEF
+@missionId = 1
+@agentId = 2
+### Recruter agent
+POST http://localhost:3000/agents
+Content-Type: application/json
+
+{
+  "identifiant": "agent001",
+  "motDePasse": "secret123"
+}
+
+### Connexion agent
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "identifiant": "agent001",
+  "motDePasse": "secret123"
+}
+
+### Consulter les mission sans token
+GET http://localhost:3000/missions
+
+### Consulter les mission avec token
+GET http://localhost:3000/missions
+Authorization: Bearer {{tokenAgent}}
+
+### agent cree mission
+POST http://localhost:3000/missions
+Content-Type: application/json
+Authorization: Bearer {{tokenAgent}}
+
+{
+  "titre": "Opération Minuit",
+  "description": "Récupérer le dossier secret",
+  "niveauConfidentialite": "SECRET",
+  "recompense": 5000
+}
+
+
+### Connexion chef
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "identifiant": "chef007",
+  "motDePasse": "secret123"
+}
+
+### chef cree mission
+POST http://localhost:3000/missions
+Content-Type: application/json
+Authorization: Bearer {{tokenChef}}
+
+{
+  "titre": "Mission 02",
+  "description": "Mission secret",
+  "niveauConfidentialite": "SECRET",
+  "recompense": 5000
+}
+
+### Lister les agents
+GET http://localhost:3000/agents
+
+### chef assigne mission
+PATCH http://localhost:3000/missions/{{missionId}}/assigner
+Content-Type: application/json
+Authorization: Bearer {{tokenChef}}
+
+{
+  "agentId": {{agentId}}
+}
+
+### chef supprime mission
+DELETE http://localhost:3000/missions/{{missionId}}
+Authorization: Bearer {{tokenChef}}
+
+### Agent inexistant
+GET http://localhost:3000/agents/999999
